@@ -1,0 +1,9 @@
+[project]
+name = "qchack-2021-challenge-qpu"
+version = "0.1.0"
+description = "The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021 \u2014 adapter for qpu.uuidna.com"
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

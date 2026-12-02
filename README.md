@@ -1,0 +1,16 @@
+# qchack-2021-challenge · QPU Adapter
+
+The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021
+
+- **Upstream model**: <https://github.com/quantumlib/qchack-2021-challenge>
+- **Primary language**: Python
+- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
+- **QPU tools**: `algorithm`, `circuit`, `fault-tolerant-design`
+- **QPU register address**: `7272f823-beef-8880-9d3c-9303f57ed980`
+
+## Test
+
+```bash
+npm run test:native   # PYTHONPATH=src python3 -m unittest discover -s tests -v
+npm test              # node --test tests/adapter.test.ts
+```
