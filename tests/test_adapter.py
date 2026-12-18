@@ -1,4 +1,5 @@
 import unittest
+from qchack_2021_challenge_qpu.mcp_client import call_tool
 from qchack_2021_challenge_qpu import (
     bernstein_vazirani,
     deutsch_jozsa,
@@ -23,6 +24,14 @@ class QcHack2021AdapterTests(unittest.TestCase):
         self.assertEqual(bernstein_vazirani()["structuredContent"]["recovered"], "110")
         self.assertTrue(simon()["structuredContent"]["orthogonal"])
         self.assertEqual(phase_estimation()["structuredContent"]["name"], "phase_estimation")
+
+
+    def test_full_use_cases(self) -> None:
+        from qchack_2021_challenge_qpu.mcp_client import assert_proof_receipt
+        assert_proof_receipt(grover())
+        assert_proof_receipt(call_tool("fault-tolerant-design", {"circuit": "grover", "qubits": 2}))
+        with self.assertRaises(RuntimeError):
+            call_tool("algorithm", {"name": "unknown_algo_xyz"})
 
 
 if __name__ == "__main__":
