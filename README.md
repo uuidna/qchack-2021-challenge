@@ -4,13 +4,11 @@ The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021
 
 - **Upstream model**: <https://github.com/quantumlib/qchack-2021-challenge>
 - **Primary language**: Python
-- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
-- **QPU tools**: `algorithm`, `circuit`, `fault-tolerant-design`
-- **QPU register address**: `7272f823-beef-8880-9d3c-9303f57ed980`
+- **Computed by**: the upstream `cirq` package, locally (`grover`, `shor`, `teleportation`, `deutsch_jozsa`, `bernstein_vazirani`, `simon`, `phase_estimation` on `cirq.Simulator`); no network call
 
 ## Test
 
 ```bash
-npm run test:native   # PYTHONPATH=src python3 -m unittest discover -s tests -v
+npm run test:native   # PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v (Python ≥ 3.10 with cirq installed)
 npm test              # node --test tests/adapter.test.ts
 ```

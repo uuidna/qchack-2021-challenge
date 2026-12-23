@@ -1,6 +1,27 @@
-"""qchack-2021-challenge adapter for https://qpu.uuidna.com/api/mcp."""
+"""qchack-2021-challenge adapter: algorithms simulated locally with upstream Cirq."""
 
-from .mcp_client import DEFAULT_ENDPOINT, call_tool
-from .adapter import REPOSITORY, bernstein_vazirani, deutsch_jozsa, grover, phase_estimation, quantumlib_metadata, shor, simon, teleportation
+from .adapter import (
+    ALGORITHMS,
+    REPOSITORY,
+    bernstein_vazirani,
+    deutsch_jozsa,
+    grover,
+    phase_estimation,
+    quantumlib_metadata,
+    shor,
+    simon,
+    teleportation,
+)
 
-__all__ = ["DEFAULT_ENDPOINT", "REPOSITORY", "call_tool", "bernstein_vazirani", "deutsch_jozsa", "grover", "phase_estimation", "quantumlib_metadata", "shor", "simon", "teleportation"]
+__all__ = [
+    "ALGORITHMS",
+    "REPOSITORY",
+    "bernstein_vazirani",
+    "deutsch_jozsa",
+    "grover",
+    "phase_estimation",
+    "quantumlib_metadata",
+    "shor",
+    "simon",
+    "teleportation",
+]

@@ -1,9 +1,10 @@
 [project]
 name = "qchack-2021-challenge-qpu"
 version = "1.1.1"
-description = "The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021 \u2014 adapter for qpu.uuidna.com"
+description = "The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021 \u2014 local adapter over upstream Cirq"
 license = { text = "CC-BY-NC-ND-4.0" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
+dependencies = ["cirq>=1.4"]
 
 [build-system]
 requires = ["setuptools"]
