@@ -1,28 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import {
+  bernsteinVazirani,
+  deutschJozsa,
+  grover,
+  phaseEstimation,
+  quantumlibMetadata,
+  REPOSITORY,
+  shor,
+  simon,
+  teleportation,
+} from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  for (const reqTool of ["algorithm", "circuit", "fault-tolerant-design"]) assert.ok(tools.some((t) => t.name === reqTool));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
-
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal(probe.structuredContent.recovered, "110");
-
-  for (const name of ["deutsch_jozsa", "grover", "qft", "shor", "teleportation", "simon", "phase_estimation"]) {
-    const r = await callQpuTool("algorithm", { name });
-    assertProofReceipt(r);
-  }
-  const ftd = await callQpuTool("fault-tolerant-design", { circuit: "grover", qubits: 2 });
-  assertProofReceipt(ftd);
-
-  const bell = await callQpuTool("circuit", { operations: [{ gate: "H", qubits: [{ kind: "line", x: 0 }] }, { gate: "CNOT", qubits: [{ kind: "line", x: 0 }, { kind: "line", x: 1 }] }] });
-  assertProofReceipt(bell);
-  assert.equal((bell.structuredContent.amplitudes as unknown[]).length, 4);
-
-  await callQpuToolExpectError("algorithm", { name: "unknown_algo_xyz" });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream Cirq`, () => {
+  assert.equal(quantumlibMetadata().package, "cirq");
+  assert.equal(bernsteinVazirani([1, 1, 0]).recovered, "110");
+  assert.equal(deutschJozsa(3, true).verdict, "balanced");
+  assert.equal(grover(2).found, grover(2).marked);
+  assert.deepEqual([...shor(15, 7).factors].sort((a, b) => a - b), [3, 5]);
+  assert.ok(Math.abs(teleportation().fidelity - 1) < 1e-6);
+  assert.equal(simon(2).orthogonal, true);
+  assert.equal(phaseEstimation(0.25, 3, 8).estimate, 0.25);
+  assert.throws(() => grover(0), /at least 1/);
 });
