@@ -14,3 +14,7 @@ The <G|oogl|e> challenge for Quantum Coalition Hackathon 2021
 npm run test:native   # PYTHONPATH=src python3 -m unittest discover -s tests -v
 npm test              # node --test tests/adapter.test.ts
 ```
+
+## Licence
+
+CC-BY-NC-ND-4.0, the licence of the qpu service ([LICENSE](LICENSE)).
